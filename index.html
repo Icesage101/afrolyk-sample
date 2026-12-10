@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afrolyk Globe — Walk the property before you visit | Wuse 2, Abuja</title>
+<meta name="description" content="Afrolyk Globe develops and sells premium residential and commercial property in Abuja. Walk each development chapter by chapter, then book an inspection at a time that suits you.">
+<meta property="og:title" content="Afrolyk Globe — Walk the property before you visit">
+<meta property="og:description" content="Five developments in Abuja, one chapter each. Book an inspection in under a minute.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop">
+<meta name="theme-color" content="#14261c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314261c'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' fill='%23c9a86a' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#14261c;
+  --forest-2:#1e3a2a;
+  --moss:#2f5240;
+  --sand:#efe7d6;
+  --sand-2:#f7f2e7;
+  --brass:#b08d57;
+  --brass-2:#c9a86a;
+  --ink:#1c2420;
+  --white:#ffffff;
+  --radius-card:20px;
+  --radius-inner:12px;
+  --shadow-card:0 1px 2px rgb(20 38 28 / .06),0 8px 24px rgb(20 38 28 / .10);
+  --shadow-lift:0 2px 4px rgb(20 38 28 / .08),0 16px 40px rgb(20 38 28 / .16);
+  --ease:cubic-bezier(.2,0,0,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--forest);
+  color:var(--sand-2);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;font-weight:400}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:not-allowed;opacity:.55}
+button:not(:disabled):active{transform:scale(.96);transition:transform 150ms ease-out}
+
+/* ---------- header ---------- */
+.site-header{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px clamp(20px,4vw,48px);
+  transition:background-color 300ms ease-out,padding 300ms ease-out;
+}
+.site-header.scrolled{background:rgb(20 38 28 / .86);backdrop-filter:blur(12px);padding-top:12px;padding-bottom:12px;border-bottom:1px solid rgb(239 231 214 / .12)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{
+  width:44px;height:44px;border-radius:12px;background:var(--brass);
+  display:grid;place-items:center;color:var(--forest);
+  font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:600;
+  box-shadow:0 1px 2px rgb(0 0 0 / .2),0 6px 16px rgb(0 0 0 / .25);
+}
+.brand-name{font-family:'Fraunces',Georgia,serif;font-size:22px;letter-spacing:.02em;color:var(--sand-2)}
+.brand-sub{display:block;font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--brass-2);margin-top:1px}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{
+  text-decoration:none;font-size:14px;font-weight:500;color:var(--sand-2);
+  padding:10px 14px;border-radius:999px;transition:background-color 150ms ease-out,color 150ms ease-out;
+}
+@media (hover:hover){
+  .nav-links a:hover{background:rgb(239 231 214 / .12)}
+}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  border:none;border-radius:999px;padding:14px 24px;
+  font-size:15px;font-weight:600;text-decoration:none;
+  transition:transform 150ms ease-out,background-color 200ms ease-out,box-shadow 200ms ease-out;
+}
+.btn-brass{background:var(--brass);color:var(--forest);box-shadow:0 1px 2px rgb(0 0 0 / .2),0 8px 20px rgb(176 141 87 / .35)}
+@media (hover:hover){
+  .btn-brass:hover{background:var(--brass-2);box-shadow:0 2px 4px rgb(0 0 0 / .2),0 12px 28px rgb(176 141 87 / .45)}
+}
+.btn-ghost{background:transparent;color:var(--sand-2);border:1px solid rgb(239 231 214 / .45)}
+@media (hover:hover){
+  .btn-ghost:hover{background:rgb(239 231 214 / .12)}
+}
+.btn-dark{background:var(--forest);color:var(--sand-2)}
+@media (hover:hover){
+  .btn-dark:hover{background:var(--forest-2)}
+}
+.header-cta{padding:11px 20px;font-size:14px}
+.menu-toggle{display:none;background:transparent;border:1px solid rgb(239 231 214 / .4);border-radius:12px;width:44px;height:44px;color:var(--sand-2);font-size:20px;line-height:1}
+
+/* ---------- chapters ---------- */
+.chapter{
+  position:relative;height:100vh;height:100svh;min-height:640px;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
+}
+.chapter-photo{position:absolute;inset:0;z-index:0}
+.chapter-photo img{width:100%;height:100%;object-fit:cover;outline:1px solid oklch(0 0 0 / .1);outline-offset:-1px;transform:scale(1.08)}
+.chapter-photo .kenburns{animation:kenburns 28s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.09) translateY(-1.5%)}}
+.chapter-veil{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgb(20 38 28 / .30) 0%,rgb(20 38 28 / .05) 40%,rgb(20 38 28 / .82) 100%)}
+.chapter-inner{
+  position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;
+  padding:110px clamp(20px,4vw,48px) clamp(28px,5vh,56px);
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--brass-2);
+}
+.eyebrow::before{content:"";width:32px;height:1px;background:var(--brass-2)}
+.chapter-num{
+  position:absolute;top:clamp(84px,12vh,120px);right:clamp(20px,4vw,48px);z-index:2;
+  font-family:'Fraunces',Georgia,serif;font-size:clamp(64px,10vw,120px);line-height:1;
+  color:transparent;-webkit-text-stroke:1px rgb(239 231 214 / .35);
+}
+.chapter h1,.chapter h2{
+  font-size:clamp(40px,6.2vw,84px);line-height:1.02;letter-spacing:-.01em;
+  color:var(--sand-2);max-width:16ch;margin:14px 0 16px;
+}
+.chapter-lede{font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgb(247 242 231 / .88);max-width:56ch}
+.chapter-facts{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 28px}
+.fact{
+  background:rgb(20 38 28 / .55);backdrop-filter:blur(8px);
+  border:1px solid rgb(239 231 214 / .18);border-radius:12px;
+  padding:12px 16px;
+}
+.fact b{display:block;font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:500;color:var(--sand-2)}
+.fact span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgb(247 242 231 / .7)}
+.chapter-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.chapter-tag{
+  display:inline-block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--forest);background:var(--brass-2);border-radius:999px;padding:7px 14px;
+}
+.chapter-location{margin-top:18px;font-size:14px;color:rgb(247 242 231 / .75)}
+.scroll-hint{
+  position:absolute;bottom:70px;left:50%;transform:translateX(-50%);z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgb(247 242 231 / .75);
+  background:none;border:none;
+}
+.scroll-hint .chev{width:10px;height:10px;border-right:2px solid var(--brass-2);border-bottom:2px solid var(--brass-2);transform:rotate(45deg);animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(3px,3px)}}
+
+/* ---------- marquee ---------- */
+.marquee{
+  position:relative;z-index:2;overflow:hidden;white-space:nowrap;
+  border-top:1px solid rgb(239 231 214 / .18);background:rgb(20 38 28 / .55);backdrop-filter:blur(6px);
+  padding:14px 0;
+}
+.marquee-track{display:inline-block;animation:marquee 32s linear infinite;font-family:'Fraunces',Georgia,serif;font-size:17px;letter-spacing:.06em;color:var(--sand-2)}
+.marquee-track span{margin:0 18px}
+.marquee-track i{color:var(--brass-2);font-style:normal}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- dot nav ---------- */
+.dot-nav{
+  position:fixed;right:clamp(12px,2vw,28px);top:50%;transform:translateY(-50%);z-index:55;
+  display:flex;flex-direction:column;gap:12px;align-items:center;
+}
+.dot-nav button{
+  width:12px;height:12px;border-radius:50%;border:1px solid rgb(239 231 214 / .7);
+  background:transparent;padding:0;position:relative;
+  transition:background-color 200ms ease-out,transform 200ms ease-out;
+}
+.dot-nav button.active{background:var(--brass-2);border-color:var(--brass-2);transform:scale(1.35)}
+.dot-nav button .dot-label{
+  position:absolute;right:22px;top:50%;transform:translateY(-50%);
+  background:var(--forest);color:var(--sand-2);font-size:12px;font-weight:500;
+  padding:6px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;
+  transition:opacity 150ms ease-out;
+}
+@media (hover:hover){
+  .dot-nav button:hover .dot-label{opacity:1}
+}
+
+/* ---------- light chapters ---------- */
+.chapter-light{background:var(--sand-2);color:var(--ink)}
+.chapter-light .chapter-inner{padding-top:120px}
+.chapter-light h2{color:var(--forest);font-size:clamp(34px,4.4vw,56px)}
+.chapter-light .eyebrow{color:var(--brass)}
+.chapter-light .eyebrow::before{background:var(--brass)}
+.section-lede{font-size:17px;line-height:1.6;color:rgb(28 36 32 / .78);max-width:62ch;margin-top:12px}
+
+/* filter tabs */
+.filter-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 22px}
+.filter-tab{
+  border:1px solid rgb(20 38 28 / .25);background:transparent;color:var(--forest);
+  border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600;
+  transition:background-color 150ms ease-out,color 150ms ease-out,transform 150ms ease-out;
+}
+.filter-tab.active{background:var(--forest);color:var(--sand-2);border-color:var(--forest)}
+@media (hover:hover){
+  .filter-tab:hover:not(.active){background:rgb(20 38 28 / .08)}
+}
+.prop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.prop-card{
+  background:var(--white);border-radius:var(--radius-card);overflow:hidden;
+  box-shadow:var(--shadow-card);border:1px solid transparent;
+  display:flex;flex-direction:column;
+  transition:box-shadow 250ms ease-out,transform 250ms ease-out,opacity 300ms ease-out;
+}
+@media (hover:hover){
+  .prop-card:hover{box-shadow:var(--shadow-lift);transform:translateY(-4px)}
+}
+.prop-card.hidden-card{display:none}
+.prop-card .thumb{height:170px;overflow:hidden}
+.prop-card .thumb img{width:100%;height:100%;object-fit:cover;outline:1px solid oklch(0 0 0 / .1);outline-offset:-1px;transition:transform 600ms var(--ease)}
+@media (hover:hover){
+  .prop-card:hover .thumb img{transform:scale(1.06)}
+}
+.prop-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prop-body h3{font-size:22px;color:var(--forest)}
+.prop-meta{font-size:13px;color:rgb(28 36 32 / .65);line-height:1.5}
+.prop-price{font-size:13px;font-weight:600;color:var(--brass)}
+.prop-body .btn{margin-top:auto;align-self:flex-start;padding:11px 18px;font-size:14px}
+.stats-strip{display:flex;flex-wrap:wrap;gap:28px;margin-top:30px;padding-top:24px;border-top:1px solid rgb(20 38 28 / .15)}
+.stat b{display:block;font-family:'Fraunces',Georgia,serif;font-size:40px;font-weight:500;color:var(--forest);line-height:1}
+.stat span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgb(28 36 32 / .6)}
+
+/* ---------- services chapter ---------- */
+.chapter-forest{background:var(--forest);color:var(--sand-2)}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.service-card{
+  background:var(--forest-2);border:1px solid rgb(239 231 214 / .14);
+  border-radius:var(--radius-card);padding:26px 24px;
+  box-shadow:0 1px 2px rgb(0 0 0 / .15),0 10px 28px rgb(0 0 0 / .18);
+  transition:transform 250ms ease-out,box-shadow 250ms ease-out;
+}
+@media (hover:hover){
+  .service-card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgb(0 0 0 / .15),0 18px 40px rgb(0 0 0 / .25)}
+}
+.service-card .svc-num{font-family:'Fraunces',Georgia,serif;font-size:15px;color:var(--brass-2);letter-spacing:.18em}
+.service-card h3{font-size:26px;margin:12px 0 10px;color:var(--sand-2)}
+.service-card p{font-size:15px;line-height:1.65;color:rgb(247 242 231 / .8)}
+.promise{
+  margin-top:30px;border-left:2px solid var(--brass);padding-left:20px;
+  font-family:'Fraunces',Georgia,serif;font-size:clamp(19px,2vw,24px);line-height:1.45;color:var(--sand-2);max-width:62ch;
+}
+.promise cite{display:block;margin-top:10px;font-family:'Inter',sans-serif;font-style:normal;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-2)}
+
+/* ---------- FAQ chapter ---------- */
+.faq-list{margin-top:28px;max-width:820px}
+.faq-item{background:var(--white);border-radius:16px;box-shadow:var(--shadow-card);margin-bottom:12px;overflow:hidden}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  background:none;border:none;text-align:left;padding:20px 22px;
+  font-size:17px;font-weight:600;color:var(--forest);
+}
+.faq-q .plus{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgb(20 38 28 / .25);display:grid;place-items:center;font-size:18px;font-weight:400;color:var(--brass);transition:transform 300ms var(--ease),background-color 200ms ease-out}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);background:var(--forest);color:var(--sand-2);border-color:var(--forest)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows 250ms ease-out}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a-inner{overflow:hidden}
+.faq-a p{padding:0 22px 20px;font-size:15px;line-height:1.65;color:rgb(28 36 32 / .78);max-width:68ch}
+.steps{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.step{
+  flex:1;min-width:200px;background:var(--white);border-radius:16px;padding:18px 20px;
+  box-shadow:var(--shadow-card);
+}
+.step b{display:block;font-family:'Fraunces',Georgia,serif;font-size:19px;color:var(--forest);margin-bottom:6px}
+.step p{font-size:14px;line-height:1.55;color:rgb(28 36 32 / .75)}
+
+/* ---------- booking chapter ---------- */
+.booking-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center}
+.booking-copy h2{font-size:clamp(36px,4.6vw,60px);color:var(--sand-2);margin:14px 0 14px}
+.booking-copy p{font-size:16px;line-height:1.65;color:rgb(247 242 231 / .85);max-width:52ch}
+.ref-code{
+  display:inline-flex;align-items:center;gap:10px;margin-top:22px;
+  background:rgb(239 231 214 / .1);border:1px dashed var(--brass-2);border-radius:12px;padding:12px 16px;
+  font-size:15px;
+}
+.ref-code b{font-family:'Fraunces',Georgia,serif;font-size:20px;letter-spacing:.08em;color:var(--brass-2)}
+.contact-lines{margin-top:24px;display:grid;gap:8px;font-size:15px;line-height:1.6}
+.contact-lines a{color:var(--brass-2);text-decoration:none}
+@media (hover:hover){
+  .contact-lines a:hover{text-decoration:underline}
+}
+.booking-form{
+  background:var(--sand-2);color:var(--ink);border-radius:var(--radius-card);
+  padding:clamp(22px,3vw,32px);box-shadow:var(--shadow-lift);
+}
+.booking-form h3{font-size:26px;color:var(--forest);margin-bottom:4px}
+.booking-form .form-note{font-size:14px;color:rgb(28 36 32 / .65);margin-bottom:20px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--forest);margin-bottom:6px}
+.field input,.field select,.field textarea{
+  width:100%;border:1px solid rgb(20 38 28 / .3);border-radius:var(--radius-inner);
+  padding:13px 14px;font:inherit;font-size:15px;color:var(--ink);background:var(--white);
+  transition:border-color 150ms ease-out,box-shadow 150ms ease-out;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px rgb(176 141 87 / .25)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-summary{
+  background:rgb(20 38 28 / .06);border-radius:var(--radius-inner);padding:14px 16px;
+  font-size:14px;line-height:1.6;margin-bottom:16px;
+}
+.form-summary b{color:var(--forest)}
+.booking-form .btn{width:100%;justify-content:center;padding:16px}
+.form-confirm{display:none;margin-top:16px;background:rgb(47 82 64 / .12);border:1px solid var(--moss);border-radius:var(--radius-inner);padding:16px 18px;font-size:15px;line-height:1.6}
+.form-confirm.show{display:block}
+.form-confirm b{color:var(--forest)}
+
+/* ---------- footer ---------- */
+.site-footer{
+  background:var(--forest);border-top:1px solid rgb(239 231 214 / .14);
+  padding:26px clamp(20px,4vw,48px);display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center;
+  font-size:13px;color:rgb(247 242 231 / .65);
+}
+.site-footer a{color:var(--brass-2);text-decoration:none}
+
+/* ---------- floating CTA ---------- */
+.float-cta{
+  position:fixed;right:20px;bottom:20px;z-index:58;
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--brass);color:var(--forest);border:none;border-radius:999px;
+  padding:15px 22px;font-size:15px;font-weight:700;text-decoration:none;
+  box-shadow:0 2px 6px rgb(0 0 0 / .25),0 14px 32px rgb(0 0 0 / .35);
+  transition:transform 150ms ease-out,background-color 200ms ease-out;
+}
+@media (hover:hover){
+  .float-cta:hover{background:var(--brass-2)}
+}
+.float-cta .pulse{width:9px;height:9px;border-radius:50%;background:var(--forest);animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgb(20 38 28 / .45)}70%{box-shadow:0 0 0 9px rgb(20 38 28 / 0)}100%{box-shadow:0 0 0 0 rgb(20 38 28 / 0)}}
+
+/* ---------- mobile menu ---------- */
+.mobile-menu{
+  position:fixed;inset:0;z-index:70;background:var(--forest);
+  display:flex;flex-direction:column;justify-content:center;padding:32px;
+  opacity:0;pointer-events:none;transition:opacity 250ms ease-out;overscroll-behavior:contain;
+}
+.mobile-menu.open{opacity:1;pointer-events:auto}
+.mobile-menu a{
+  font-family:'Fraunces',Georgia,serif;font-size:34px;color:var(--sand-2);
+  text-decoration:none;padding:10px 0;border-bottom:1px solid rgb(239 231 214 / .12);
+}
+.mobile-menu .menu-close{position:absolute;top:20px;right:20px;background:none;border:1px solid rgb(239 231 214 / .4);border-radius:12px;width:44px;height:44px;color:var(--sand-2);font-size:20px}
+
+/* ---------- reveal defaults (JS sets initial states; no-JS stays visible) ---------- */
+.reveal{will-change:transform,opacity}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .nav-links{display:none}
+  .menu-toggle{display:block}
+  .header-cta{display:none}
+  .prop-grid{grid-template-columns:1fr 1fr}
+  .service-grid{grid-template-columns:1fr}
+  .booking-wrap{grid-template-columns:1fr}
+  .chapter{min-height:100svh}
+  .chapter-light .chapter-inner,.chapter-forest .chapter-inner{overflow-y:auto;max-height:100svh;padding-bottom:32px}
+  .dot-nav{display:none}
+}
+@media (max-width:560px){
+  .prop-grid{grid-template-columns:1fr}
+  .field-row{grid-template-columns:1fr}
+  .chapter-num{display:none}
+  .float-cta{right:14px;bottom:14px;padding:13px 18px;font-size:14px}
+  .chapter h1,.chapter h2{font-size:clamp(34px,9vw,44px)}
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .chapter-photo .kenburns,.marquee-track,.scroll-hint .chev,.float-cta .pulse{animation:none}
+  *{transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="#chapter-cover" aria-label="Afrolyk Globe, back to the start">
+    <span class="brand-mark" aria-hidden="true">A</span>
+    <span>
+      <span class="brand-name">Afrolyk Globe</span>
+      <span class="brand-sub">Abuja &middot; Real Estate</span>
+    </span>
+  </a>
+  <nav class="nav-links" aria-label="Chapters">
+    <a href="#chapter-index">Developments</a>
+    <a href="#chapter-services">Services</a>
+    <a href="#chapter-faq">Questions</a>
+    <a class="btn btn-brass header-cta" href="#chapter-booking">Book an inspection</a>
+  </nav>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+  <button class="menu-close" id="menuClose" aria-label="Close menu">&times;</button>
+  <a href="#chapter-cover">The opening</a>
+  <a href="#chapter-maitama">Maitama Heights</a>
+  <a href="#chapter-central">Central City Hub</a>
+  <a href="#chapter-shariff">Shariff Mall</a>
+  <a href="#chapter-vegas">Vegas Mall and Apartments</a>
+  <a href="#chapter-wuse">The Wuse Project</a>
+  <a href="#chapter-index">All developments</a>
+  <a href="#chapter-services">Services</a>
+  <a href="#chapter-faq">Questions</a>
+  <a href="#chapter-booking">Book an inspection</a>
+</div>
+
+<nav class="dot-nav" id="dotNav" aria-label="Chapter navigation"></nav>
+
+<main id="chapters">
+
+  <!-- CHAPTER 0 : COVER -->
+  <section class="chapter" id="chapter-cover" data-label="The opening" aria-label="Afrolyk Globe introduction">
+    <div class="chapter-photo"><img class="kenburns" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1920&auto=format&fit=crop" alt="A modern luxury residence at dusk, lit from within" fetchpriority="high"></div>
+    <div class="chapter-veil"></div>
+    <div class="chapter-inner">
+      <span class="eyebrow reveal">Afrolyk Globe &middot; Wuse 2, Abuja</span>
+      <h1 class="reveal">Walk the property<br>before you visit.</h1>
+      <p class="chapter-lede reveal">Transforming visions into exceptional living spaces. Five developments, one chapter each. Scroll through them like a lookbook, then book an inspection at a time that suits you.</p>
+      <div class="chapter-actions reveal">
+        <a class="btn btn-brass" href="#chapter-maitama">Start with Maitama Heights</a>
+        <a class="btn btn-ghost" href="#chapter-booking">Book an inspection</a>
+      </div>
+      <p class="chapter-location reveal">23 Durban Street, Wuse 2, Abuja &middot; Development, management and sales</p>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Maitama Heights</span><i>&#9670;</i><span>Central City Hub</span><i>&#9670;</i><span>CitiScape Shariff Mall</span><i>&#9670;</i><span>Vegas Mall and Apartments</span><i>&#9670;</i><span>The Wuse Project</span><i>&#9670;</i>
+        <span>Maitama Heights</span><i>&#9670;</i><span>Central City Hub</span><i>&#9670;</i><span>CitiScape Shariff Mall</span><i>&#9670;</i><span>Vegas Mall and Apartments</span><i>&#9670;</i><span>The Wuse Project</span><i>&#9670;</i>
+      </div>
+    </div>
+    <button class="scroll-hint" id="scrollHint" aria-label="Scroll to the first chapter">Scroll <span class="chev" aria-hidden="true"></span></button>
+  </section>
+
+  <!-- CHAPTER 1 : MAITAMA HEIGHTS -->
+  <section class="chapter" id="chapter-maitama" data-label="Maitama Heights" aria-label="Maitama Heights">
+    <div class="chapter-photo"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1920&auto=format&fit=crop" alt="Bright luxury living room with floor to ceiling windows" loading="lazy"></div>
+    <div class="chapter-veil"></div>
+    <span class="chapter-num" aria-hidden="true">01</span>
+    <div class="chapter-inner">
+      <span class="chapter-tag">Residential &middot; Ongoing</span>
+      <h2 class="reveal">Maitama Heights</h2>
+      <p class="chapter-lede reveal">Ultra-luxury residences with panoramic views and state-of-the-art amenities, on Ibrahim Babangida Boulevard in Maitama.</p>
+      <div class="chapter-facts reveal">
+        <div class="fact"><b>48</b><span>Residences</span></div>
+        <div class="fact"><b>15,000</b><span>sq ft</span></div>
+        <div class="fact"><b>2026</b><span>Completion</span></div>
+        <div class="fact"><b>Rooftop pool</b><span>Smart homes</span></div>
+      </div>
+      <div class="chapter-actions reveal">
+        <button class="btn btn-brass" data-book="Maitama Heights">Book an inspection</button>
+        <span class="chapter-location">Private concierge &middot; 8 private elevators &middot; 24 hour security</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 2 : CENTRAL CITY HUB -->
+  <section class="chapter" id="chapter-central" data-label="Central City Hub" aria-label="Central City Hub">
+    <div class="chapter-photo"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1920&auto=format&fit=crop" alt="Modern commercial tower with glass facade" loading="lazy"></div>
+    <div class="chapter-veil"></div>
+    <span class="chapter-num" aria-hidden="true">02</span>
+    <div class="chapter-inner">
+      <span class="chapter-tag">Commercial &middot; Ongoing</span>
+      <h2 class="reveal">Central City Hub</h2>
+      <p class="chapter-lede reveal">An upcoming premier shopping destination with a world-class retail and entertainment experience, in the heart of Wuse 2.</p>
+      <div class="chapter-facts reveal">
+        <div class="fact"><b>150</b><span>Units</span></div>
+        <div class="fact"><b>12,000</b><span>sq ft</span></div>
+        <div class="fact"><b>2026</b><span>Completion</span></div>
+        <div class="fact"><b>Cinema</b><span>Food court</span></div>
+      </div>
+      <div class="chapter-actions reveal">
+        <button class="btn btn-brass" data-book="Central City Hub">Book an inspection</button>
+        <span class="chapter-location">84 Aminu Kano Crescent, Wuse 2 &middot; Luxury retail, two international hotels</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3 : SHARIFF MALL -->
+  <section class="chapter" id="chapter-shariff" data-label="Shariff Mall" aria-label="CitiScape Shariff Mall">
+    <div class="chapter-photo"><img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?q=80&w=1920&auto=format&fit=crop" alt="Clean white modern architecture in daylight" loading="lazy"></div>
+    <div class="chapter-veil"></div>
+    <span class="chapter-num" aria-hidden="true">03</span>
+    <div class="chapter-inner">
+      <span class="chapter-tag">Commercial &middot; Completed</span>
+      <h2 class="reveal">CitiScape Shariff Mall</h2>
+      <p class="chapter-lede reveal">A lifestyle hub reshaping the shopping and leisure landscape of Abuja, already trading on Aminu Kano Crescent.</p>
+      <div class="chapter-facts reveal">
+        <div class="fact"><b>276</b><span>Retail outlets</span></div>
+        <div class="fact"><b>300+</b><span>Vehicle parking</span></div>
+        <div class="fact"><b>3 storeys</b><span>4 lifts</span></div>
+        <div class="fact"><b>Food court</b><span>Restaurants and cafes</span></div>
+      </div>
+      <div class="chapter-actions reveal">
+        <button class="btn btn-brass" data-book="CitiScape Shariff Mall">Book an inspection</button>
+        <span class="chapter-location">24 Aminu Kano Crescent, Wuse 2 &middot; 24/7 security</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 4 : VEGAS -->
+  <section class="chapter" id="chapter-vegas" data-label="Vegas Mall and Apartments" aria-label="Vegas Mall and Apartments">
+    <div class="chapter-photo"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1920&auto=format&fit=crop" alt="Luxury home with pool at dusk" loading="lazy"></div>
+    <div class="chapter-veil"></div>
+    <span class="chapter-num" aria-hidden="true">04</span>
+    <div class="chapter-inner">
+      <span class="chapter-tag">Mixed-use &middot; Ongoing</span>
+      <h2 class="reveal">Vegas Mall and Apartments</h2>
+      <p class="chapter-lede reveal">A mixed-use masterpiece combining commercial vibrancy with high-end residential comfort, in Abuja's most dynamic district.</p>
+      <div class="chapter-facts reveal">
+        <div class="fact"><b>55</b><span>Apartments</span></div>
+        <div class="fact"><b>79</b><span>Shops and offices</span></div>
+        <div class="fact"><b>2026</b><span>Completion</span></div>
+        <div class="fact"><b>Infinity pool</b><span>Sky lounge</span></div>
+      </div>
+      <div class="chapter-actions reveal">
+        <button class="btn btn-brass" data-book="Vegas Mall and Apartments">Book an inspection</button>
+        <span class="chapter-location">Plot 472C Atakpame Street, Wuse 2 &middot; Automated parking, two private cinemas</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 5 : WUSE PROJECT -->
+  <section class="chapter" id="chapter-wuse" data-label="The Wuse Project" aria-label="The Wuse Project">
+    <div class="chapter-photo"><img src="https://images.unsplash.com/photo-1449157291145-7efd050a4d0e?q=80&w=1920&auto=format&fit=crop" alt="Modern building facade against the sky" loading="lazy"></div>
+    <div class="chapter-veil"></div>
+    <span class="chapter-num" aria-hidden="true">05</span>
+    <div class="chapter-inner">
+      <span class="chapter-tag">Mixed-use &middot; Ongoing</span>
+      <h2 class="reveal">The Wuse Project</h2>
+      <p class="chapter-lede reveal">A modern mixed-use parking development inside bustling Wuse Market, built for efficiency, security and seamless urban mobility.</p>
+      <div class="chapter-facts reveal">
+        <div class="fact"><b>1,000</b><span>Vehicle parking</span></div>
+        <div class="fact"><b>18,000</b><span>sq ft</span></div>
+        <div class="fact"><b>2026</b><span>Completion</span></div>
+        <div class="fact"><b>Solar powered</b><span>Rooftop restaurant</span></div>
+      </div>
+      <div class="chapter-actions reveal">
+        <button class="btn btn-brass" data-book="The Wuse Project">Book an inspection</button>
+        <span class="chapter-location">Wuse Market, Herbert Macaulay Way &middot; Two complexes linked by a signature bridge</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 6 : INDEX / FILTER -->
+  <section class="chapter chapter-light" id="chapter-index" data-label="All developments" aria-label="All developments">
+    <div class="chapter-inner">
+      <span class="eyebrow reveal">The portfolio</span>
+      <h2 class="reveal">Every development,<br>one page each.</h2>
+      <p class="section-lede reveal">Filter by type, pick the chapter you want to walk through, and book an inspection from the same place. Prices are confirmed on enquiry, never guessed.</p>
+      <div class="filter-tabs reveal" role="tablist" aria-label="Filter developments by type">
+        <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter-tab" data-filter="residential" role="tab" aria-selected="false">Residential</button>
+        <button class="filter-tab" data-filter="commercial" role="tab" aria-selected="false">Commercial</button>
+        <button class="filter-tab" data-filter="mixed-use" role="tab" aria-selected="false">Mixed-use</button>
+      </div>
+      <div class="prop-grid" id="propGrid">
+        <article class="prop-card" data-type="residential">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=900&auto=format&fit=crop" alt="Maitama Heights interior" loading="lazy"></div>
+          <div class="prop-body">
+            <h3>Maitama Heights</h3>
+            <p class="prop-meta">Residential &middot; Maitama &middot; 48 residences &middot; Completion 2026</p>
+            <p class="prop-price">Confirm price on enquiry</p>
+            <button class="btn btn-dark" data-book="Maitama Heights">Book an inspection</button>
+          </div>
+        </article>
+        <article class="prop-card" data-type="commercial">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=900&auto=format&fit=crop" alt="Central City Hub tower" loading="lazy"></div>
+          <div class="prop-body">
+            <h3>Central City Hub</h3>
+            <p class="prop-meta">Commercial &middot; Wuse 2 &middot; 150 units &middot; Completion 2026</p>
+            <p class="prop-price">Confirm price on enquiry</p>
+            <button class="btn btn-dark" data-book="Central City Hub">Book an inspection</button>
+          </div>
+        </article>
+        <article class="prop-card" data-type="commercial">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?q=80&w=900&auto=format&fit=crop" alt="Shariff Mall architecture" loading="lazy"></div>
+          <div class="prop-body">
+            <h3>CitiScape Shariff Mall</h3>
+            <p class="prop-meta">Commercial &middot; Wuse 2 &middot; 276 retail outlets &middot; Completed</p>
+            <p class="prop-price">Confirm price on enquiry</p>
+            <button class="btn btn-dark" data-book="CitiScape Shariff Mall">Book an inspection</button>
+          </div>
+        </article>
+        <article class="prop-card" data-type="mixed-use">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=900&auto=format&fit=crop" alt="Vegas Mall and Apartments at dusk" loading="lazy"></div>
+          <div class="prop-body">
+            <h3>Vegas Mall and Apartments</h3>
+            <p class="prop-meta">Mixed-use &middot; Wuse 2 &middot; 55 apartments, 79 shops and offices</p>
+            <p class="prop-price">Confirm price on enquiry</p>
+            <button class="btn btn-dark" data-book="Vegas Mall and Apartments">Book an inspection</button>
+          </div>
+        </article>
+        <article class="prop-card" data-type="mixed-use">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1449157291145-7efd050a4d0e?q=80&w=900&auto=format&fit=crop" alt="The Wuse Project building" loading="lazy"></div>
+          <div class="prop-body">
+            <h3>The Wuse Project</h3>
+            <p class="prop-meta">Mixed-use &middot; Wuse Market &middot; Parking for 1,000 vehicles</p>
+            <p class="prop-price">Confirm price on enquiry</p>
+            <button class="btn btn-dark" data-book="The Wuse Project">Book an inspection</button>
+          </div>
+        </article>
+        <article class="prop-card" data-type="residential commercial mixed-use">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=900&auto=format&fit=crop" alt="Modern home exterior" loading="lazy"></div>
+          <div class="prop-body">
+            <h3>Something else in mind?</h3>
+            <p class="prop-meta">Afrolyk also handles property management and real estate sales across Abuja. Tell the team what you are looking for.</p>
+            <p class="prop-price">Confirm price on enquiry</p>
+            <button class="btn btn-dark" data-book="General enquiry">Book an inspection</button>
+          </div>
+        </article>
+      </div>
+      <div class="stats-strip reveal">
+        <div class="stat"><b><span class="count" data-target="5">0</span></b><span>Featured developments</span></div>
+        <div class="stat"><b><span class="count" data-target="276">0</span></b><span>Retail outlets at Shariff Mall</span></div>
+        <div class="stat"><b><span class="count" data-target="1000">0</span></b><span>Vehicle parking at The Wuse Project</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 7 : SERVICES -->
+  <section class="chapter chapter-forest" id="chapter-services" data-label="Services" aria-label="Services">
+    <div class="chapter-inner">
+      <span class="eyebrow reveal">Our expertise</span>
+      <h2 class="reveal">Comprehensive real estate solutions.</h2>
+      <p class="chapter-lede reveal">Vision with expertise, across the whole real estate spectrum. One team from concept to completion, and after handover too.</p>
+      <div class="service-grid">
+        <article class="service-card reveal">
+          <span class="svc-num">01</span>
+          <h3>Property Development</h3>
+          <p>From concept to completion, landmark commercial and residential projects, including Shariff Mall and the developments in this lookbook.</p>
+        </article>
+        <article class="service-card reveal">
+          <span class="svc-num">02</span>
+          <h3>Property Management</h3>
+          <p>End-to-end management that keeps assets appreciating in value while delivering a seamless experience for owners and occupiers.</p>
+        </article>
+        <article class="service-card reveal">
+          <span class="svc-num">03</span>
+          <h3>Real Estate Sales</h3>
+          <p>Expert guidance in acquiring premium properties that align with your lifestyle and investment goals.</p>
+        </article>
+      </div>
+      <blockquote class="promise reveal">We build not just structures, but the future.
+        <cite>The Afrolyk Promise</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- CHAPTER 8 : FAQ -->
+  <section class="chapter chapter-light" id="chapter-faq" data-label="Questions" aria-label="Frequently asked questions">
+    <div class="chapter-inner">
+      <span class="eyebrow reveal">Before you book</span>
+      <h2 class="reveal">Questions, answered plainly.</h2>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How does an inspection work?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Pick a development, a date and a time window in the booking chapter. The Afrolyk team confirms your slot by phone or email, and meets you at the property. Your booking reference is shown on screen and included in the email, so both sides have the same record.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Why is there no price on the page?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Prices depend on the unit, the floor and the payment plan, and they move as a development progresses. Afrolyk confirms the current price for the exact unit you want to see, by email or on the phone, rather than publishing a figure that may already be out of date.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can I inspect a development that is still under construction?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Yes. Ongoing developments such as Maitama Heights, Central City Hub, Vegas Mall and Apartments and The Wuse Project can be walked with the team, so you see the build quality and the location before completion. Shariff Mall is completed and trading.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Do you handle sales as well as development?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Yes. Afrolyk is a developer and an agency: property development, property management and real estate sales. If you are buying rather than inspecting a development, choose "General enquiry" in the booking form and say what you are looking for.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What happens after I send the booking?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Your booking opens as an email to the Afrolyk team with your reference code, chosen property, date and time window. The team confirms the slot by phone or email. If the time no longer works, reply to that email quoting your reference.</p></div></div>
+        </div>
+      </div>
+      <div class="steps reveal">
+        <div class="step"><b>1. Choose a chapter</b><p>Find the development that fits, residential, commercial or mixed-use.</p></div>
+        <div class="step"><b>2. Pick a time</b><p>Choose a date and a morning, afternoon or evening window.</p></div>
+        <div class="step"><b>3. Walk it with the team</b><p>Meet Afrolyk at the property. Bring your questions, not your wallet.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 9 : BOOKING -->
+  <section class="chapter chapter-forest" id="chapter-booking" data-label="Book an inspection" aria-label="Book an inspection">
+    <div class="chapter-photo"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&w=1920&auto=format&fit=crop" alt="Modern house exterior in warm light" loading="lazy"></div>
+    <div class="chapter-veil"></div>
+    <div class="chapter-inner">
+      <div class="booking-wrap">
+        <div class="booking-copy">
+          <span class="eyebrow reveal">The final chapter</span>
+          <h2 class="reveal">Book your inspection.</h2>
+          <p class="reveal">Choose the property, the day and the window. Your booking reference is generated as you fill the form, and the whole request goes to the Afrolyk team by email.</p>
+          <div class="ref-code reveal">Your booking reference: <b id="refCode">AFY-000000</b></div>
+          <div class="contact-lines reveal">
+            <span>23 Durban Street, Wuse 2, Abuja, Nigeria</span>
+            <span>Call: <a href="tel:+2349065743334">+234 906 574 3334</a> &middot; <a href="tel:+2348122220646">+234 812 222 0646</a></span>
+            <span>Email: <a href="mailto:afrolykglobeltdreal@gmail.com">afrolykglobeltdreal@gmail.com</a></span>
+            <span>Instagram: <a href="https://www.instagram.com/afrolykglobe/" target="_blank" rel="noopener">@afrolykglobe</a></span>
+          </div>
+        </div>
+        <form class="booking-form reveal" id="bookingForm" novalidate>
+          <h3>Inspection booking</h3>
+          <p class="form-note">No payment is taken here. This is a request for a viewing slot.</p>
+          <div class="field">
+            <label for="propSelect">Development</label>
+            <select id="propSelect" name="property" required>
+              <option value="Maitama Heights">Maitama Heights, Maitama</option>
+              <option value="Central City Hub">Central City Hub, Wuse 2</option>
+              <option value="CitiScape Shariff Mall">CitiScape Shariff Mall, Wuse 2</option>
+              <option value="Vegas Mall and Apartments">Vegas Mall and Apartments, Wuse 2</option>
+              <option value="The Wuse Project">The Wuse Project, Wuse Market</option>
+              <option value="General enquiry">General enquiry, advise me</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="dateInput">Preferred date</label>
+              <input type="date" id="dateInput" name="date" required>
+            </div>
+            <div class="field">
+              <label for="timeSelect">Time window</label>
+              <select id="timeSelect" name="time" required>
+                <option value="Morning, 9am to 12pm">Morning, 9am to 12pm</option>
+                <option value="Afternoon, 12pm to 3pm">Afternoon, 12pm to 3pm</option>
+                <option value="Evening, 3pm to 6pm">Evening, 3pm to 6pm</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="nameInput">Your name</label>
+              <input type="text" id="nameInput" name="name" placeholder="Full name" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="phoneInput">Your phone</label>
+              <input type="tel" id="phoneInput" name="phone" placeholder="+234 ..." required autocomplete="tel">
+            </div>
+          </div>
+          <div class="field">
+            <label for="notesInput">Anything the team should know? (optional)</label>
+            <textarea id="notesInput" name="notes" rows="2" placeholder="For example, buying to live in, or for investment"></textarea>
+          </div>
+          <div class="form-summary" id="formSummary" aria-live="polite"></div>
+          <button class="btn btn-brass" type="submit" id="submitBtn">Send booking by email</button>
+          <div class="form-confirm" id="formConfirm" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <span>Afrolyk Globe &middot; 23 Durban Street, Wuse 2, Abuja &middot; <a href="mailto:afrolykglobeltdreal@gmail.com">afrolykglobeltdreal@gmail.com</a></span>
+  <span>Sample website built by Villesage</span>
+</footer>
+
+<a class="float-cta" href="#chapter-booking"><span class="pulse" aria-hidden="true"></span> Book an inspection</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var chapters = Array.prototype.slice.call(document.querySelectorAll(".chapter"));
+  var header = document.getElementById("siteHeader");
+
+  /* Header state */
+  function onScroll(){ header.classList.toggle("scrolled", window.scrollY > 40); }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* Dot navigation */
+  var dotNav = document.getElementById("dotNav");
+  chapters.forEach(function(ch, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", "Go to chapter: " + (ch.dataset.label || ("Chapter " + (i + 1))));
+    var lab = document.createElement("span");
+    lab.className = "dot-label";
+    lab.textContent = ch.dataset.label || ("Chapter " + (i + 1));
+    b.appendChild(lab);
+    b.addEventListener("click", function(){ ch.scrollIntoView({behavior: reduced ? "auto" : "smooth"}); });
+    dotNav.appendChild(b);
+  });
+  var dots = Array.prototype.slice.call(dotNav.children);
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var idx = chapters.indexOf(e.target);
+        dots.forEach(function(d, j){ d.classList.toggle("active", j === idx); });
+      }
+    });
+  }, {threshold: 0.55});
+  chapters.forEach(function(ch){ io.observe(ch); });
+
+  /* Keyboard chapter navigation */
+  document.addEventListener("keydown", function(e){
+    if(e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement && document.activeElement.tagName || "")) return;
+    var idx = 0, best = -1;
+    chapters.forEach(function(ch, i){
+      var r = Math.abs(ch.getBoundingClientRect().top);
+      if(best === -1 || r < best){ best = r; idx = i; }
+    });
+    var next = e.key === "ArrowDown" ? Math.min(idx + 1, chapters.length - 1) : Math.max(idx - 1, 0);
+    if(next !== idx){ e.preventDefault(); chapters[next].scrollIntoView({behavior: reduced ? "auto" : "smooth"}); }
+  });
+
+  /* Mobile menu */
+  var menu = document.getElementById("mobileMenu");
+  var toggle = document.getElementById("menuToggle");
+  var closeBtn = document.getElementById("menuClose");
+  function setMenu(open){
+    menu.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  toggle.addEventListener("click", function(){ setMenu(true); });
+  closeBtn.addEventListener("click", function(){ setMenu(false); });
+  menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
+
+  /* Scroll hint */
+  document.getElementById("scrollHint").addEventListener("click", function(){
+    chapters[1].scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+  });
+
+  /* Filter tabs */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".filter-tab"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".prop-card"));
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      tabs.forEach(function(t){ t.classList.remove("active"); t.setAttribute("aria-selected", "false"); });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+      var f = tab.dataset.filter;
+      cards.forEach(function(card){
+        var show = f === "all" || (card.dataset.type || "").split(" ").indexOf(f) !== -1;
+        card.classList.toggle("hidden-card", !show);
+      });
+    });
+  });
+
+  /* FAQ accordion, one open at a time, smooth height */
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var q = item.querySelector(".faq-q");
+    q.addEventListener("click", function(){
+      var isOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item.open").forEach(function(o){
+        o.classList.remove("open");
+        o.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+      });
+      if(!isOpen){
+        item.classList.add("open");
+        q.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  /* Count-up numbers, verified figures only */
+  function animateCount(el){
+    var target = parseInt(el.dataset.target, 10);
+    var start = null, dur = 1400;
+    function frame(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased).toLocaleString("en-US");
+      if(p < 1) requestAnimationFrame(frame);
+    }
+    if(reduced){ el.textContent = target.toLocaleString("en-US"); }
+    else { requestAnimationFrame(frame); }
+  }
+  var countIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ animateCount(e.target); countIO.unobserve(e.target); }
+    });
+  }, {threshold: 0.5});
+  document.querySelectorAll(".count").forEach(function(el){ countIO.observe(el); });
+
+  /* Booking reference code */
+  function makeRef(){
+    var d = new Date();
+    var ymd = String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+    var rand = Math.floor(1000 + Math.random() * 9000);
+    return "AFY-" + ymd + "-" + rand;
+  }
+  var refCode = makeRef();
+  document.getElementById("refCode").textContent = refCode;
+
+  /* Booking form */
+  var form = document.getElementById("bookingForm");
+  var dateInput = document.getElementById("dateInput");
+  var today = new Date();
+  var iso = today.toISOString().split("T")[0];
+  dateInput.min = iso;
+  dateInput.value = iso;
+
+  var summary = document.getElementById("formSummary");
+  var confirm = document.getElementById("formConfirm");
+  function updateSummary(){
+    var prop = document.getElementById("propSelect").value;
+    var date = dateInput.value || "date to confirm";
+    var time = document.getElementById("timeSelect").value;
+    var name = document.getElementById("nameInput").value.trim();
+    summary.innerHTML = "Booking <b>" + refCode + "</b> &middot; " + prop +
+      "<br>" + date + " &middot; " + time + (name ? "<br>For <b>" + name.replace(/</g, "&lt;") + "</b>" : "");
+  }
+  ["propSelect", "dateInput", "timeSelect", "nameInput"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", updateSummary);
+    document.getElementById(id).addEventListener("change", updateSummary);
+  });
+  updateSummary();
+
+  /* "Book an inspection" shortcuts preselect the property and jump to the form */
+  document.querySelectorAll("[data-book]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var sel = document.getElementById("propSelect");
+      var val = btn.dataset.book;
+      var found = false;
+      for(var i = 0; i < sel.options.length; i++){
+        if(sel.options[i].value === val){ sel.selectedIndex = i; found = true; break; }
+      }
+      if(!found) sel.value = "General enquiry";
+      updateSummary();
+      document.getElementById("chapter-booking").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+      setTimeout(function(){ document.getElementById("nameInput").focus({preventScroll:true}); }, reduced ? 50 : 700);
+    });
+  });
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){ form.reportValidity(); return; }
+    var prop = document.getElementById("propSelect").value;
+    var date = dateInput.value;
+    var time = document.getElementById("timeSelect").value;
+    var name = document.getElementById("nameInput").value.trim();
+    var phone = document.getElementById("phoneInput").value.trim();
+    var notes = document.getElementById("notesInput").value.trim();
+    var subject = "Inspection booking " + refCode + " - " + prop;
+    var body = "Hello Afrolyk Globe team,\n\nI would like to book a property inspection.\n\n" +
+      "Booking reference: " + refCode + "\n" +
+      "Development: " + prop + "\n" +
+      "Preferred date: " + date + "\n" +
+      "Time window: " + time + "\n" +
+      "Name: " + name + "\n" +
+      "Phone: " + phone + "\n" +
+      (notes ? "Notes: " + notes + "\n" : "") +
+      "\nPlease confirm the slot by phone or email.\n\nThank you.";
+    var mailto = "mailto:afrolykglobeltdreal@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    confirm.innerHTML = "<b>Booking " + refCode + " is ready to send.</b><br>Your email app is opening with the inspection request for " + prop + " on " + date + " (" + time + "). If it did not open, email the team directly at afrolykglobeltdreal@gmail.com quoting " + refCode + ".";
+    confirm.classList.add("show");
+    window.location.href = mailto;
+  });
+
+  /* GSAP entrances: initial states set in JS only, so content survives a CDN failure */
+  if(!reduced && window.gsap){
+    gsap.registerPlugin(ScrollTrigger);
+    document.querySelectorAll(".chapter .reveal").forEach(function(el){
+      gsap.fromTo(el,
+        {opacity: 0, y: 24, filter: "blur(4px)"},
+        {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power2.out",
+         scrollTrigger: {trigger: el, start: "top 88%", once: true}});
+    });
+    document.querySelectorAll(".chapter h2, .chapter h1").forEach(function(el){
+      gsap.fromTo(el,
+        {opacity: 0, y: 32},
+        {opacity: 1, y: 0, duration: 0.7, ease: "power2.out",
+         scrollTrigger: {trigger: el, start: "top 88%", once: true}});
+    });
+    document.querySelectorAll(".chapter-photo img").forEach(function(img){
+      gsap.to(img, {yPercent: 6, ease: "none",
+        scrollTrigger: {trigger: img.closest(".chapter"), start: "top bottom", end: "bottom top", scrub: true}});
+    });
+  }
+})();
+</script>
+</body>
+</html>
